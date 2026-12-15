@@ -1,4 +1,4 @@
-// aruino library for CANBed Dual
+// Arduino library for CANBed Dual
 
 #include <Wire.h>
 #include <Arduino.h>
@@ -14,7 +14,7 @@ class CANBedDual
     unsigned long timerDelay = 0;
     int canNum = 0;
     
-    unsigned char canconfig[48];
+    unsigned char canConfig[48];
     
     private:
     
@@ -36,5 +36,7 @@ class CANBedDual
     
     void send(unsigned long id, unsigned char ext, unsigned char rtr, unsigned char fd, unsigned char len, unsigned char *dta);
     byte checkRecv();
+    // Supply space for 64 bytes when using CAN FD. Returns the payload length
+    // or zero for an empty queue, a failed transfer or a zero-length frame.
     byte read(unsigned long *id, int *ext, int *rtr, int *fd, int *len, unsigned char *str);
 };
